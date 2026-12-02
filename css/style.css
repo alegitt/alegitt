@@ -112,7 +112,7 @@ figure img[src$='.jpg'] { width: 100%; max-height: 620px; object-fit: cover; bor
 figcaption { font-size: .9rem; color: var(--muted); margin-top: .6rem; text-align: center; }
 
 /* Fact boxes */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 2rem 0; }
 .fact { background: var(--tint); border-top: 3px solid var(--gold-deep); border-radius: 0 0 var(--radius) var(--radius); padding: 1.1rem 1.2rem; }
 .fact strong { display: block; color: var(--navy); font-size: 1.05rem; margin-bottom: .2rem; }
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discovery Project: DIY Macro Keyboard | Alessandro De Cesare</title>
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <header class="site-header"></header>
@@ -18,47 +18,65 @@
   <section class="section">
     <div class="narrow">
       <figure>
-        <img src="assets/img/macropad-photo-1.jpg?v=8" alt="My finished 16 key macro keyboard">
-        <figcaption>My finished macro keyboard. Photo by me.</figcaption>
+        <img src="assets/img/macropad-final.jpg?v=10" alt="My finished 16 key macro keyboard on my desk">
+        <figcaption>The finished macro keyboard on my desk. Photo by me.</figcaption>
       </figure>
 
       <div class="facts">
         <div class="fact"><strong>Brain</strong>Raspberry Pi Pico</div>
         <div class="fact"><strong>Keys</strong>16 Cherry MX Black switches</div>
         <div class="fact"><strong>Built at</strong>The Hive makerspace</div>
-        <div class="fact"><strong>Code</strong>Python</div>
+        <div class="fact"><strong>Code</strong>Python with the KMK keyboard library</div>
       </div>
 
       <h2>The Idea</h2>
-      <p>Students repeat the same computer tasks all day. They copy and paste, switch tabs, change the volume and much more. Each one is a shortcut, and many need two or three keys at once. Macro keyboards solve this, and I wanted to find out if I could build my own from basic parts.</p>
+      <p>Students repeat the same computer tasks all day. They copy and paste, switch between apps, change the volume and much more. Each one is a shortcut, and many need two or three keys at once. Macro keyboards solve this, and I wanted to find out if I could build my own from basic parts.</p>
       <p>My pitch was simple. Build a 16 key keyboard where every key runs one useful command. I kept the scope small on purpose, with a four by four grid and no knobs or screen. A smaller design meant I could actually finish it and make it work well.</p>
 
       <h2>The Process</h2>
       <p><strong>Parts.</strong> I chose a Raspberry Pi Pico because it is cheap, well documented and can act as a USB keyboard. I picked Cherry MX Black switches, which are linear and a little heavy so I do not press them by accident, and topped them with black XDA keycaps.</p>
-      <p><strong>Case.</strong> I made the case with the Parametric Macropad customizer on MakerWorld by jkrishna and printed it at the Hive makerspace. It prints in two parts. A top plate holds the switches and a bottom tray holds the Pico.</p>
+      <p><strong>Case.</strong> I made the case with the Parametric Macropad customizer on MakerWorld by jkrishna and printed it at the Hive makerspace. It prints in two parts. A top plate holds the switches and a bottom plate holds the Pico.</p>
 
       <figure>
-        <img src="assets/img/macropad-photo-2.jpg?v=8" alt="The printed case, the Pico and Cherry MX switches during assembly">
-        <figcaption>Early assembly. The top plate, the Pico in its tray and the switches. Photo by me.</figcaption>
+        <img src="assets/img/macropad-photo-2.jpg?v=10" alt="The printed case, the Pico and Cherry MX switches during early assembly">
+        <figcaption>Early assembly. The printed case, the Pico and the first switches. Photo by me.</figcaption>
       </figure>
 
-      <p><strong>Soldering.</strong> Back at the Hive, I soldered wires from each switch to the pins on the Raspberry Pi Pico. Each switch is just a button that closes a circuit, so the Pico can tell when a key is pressed by reading its pin.</p>
-      <p><strong>Code.</strong> Last, I wrote Python software that gives every key its own command. Keys raise and lower the volume, switch tabs, copy and paste, and more. The Pico sends each command over USB, and my laptop sees it as a normal keyboard. No drivers are needed.</p>
+      <p><strong>Soldering.</strong> Back at the Hive, I wired every switch by hand. Each switch has two legs. One leg gets its own wire to a pin on the Pico, so all 16 keys have their own pin. The other legs all connect to one shared ground line.</p>
 
       <figure>
-        <img src="assets/img/macropad-system.svg?v=8" alt="Block diagram: key switches to GPIO pins to Raspberry Pi Pico to computer over USB">
+        <img src="assets/img/macropad-wiring.jpg?v=10" alt="Inside the macro keyboard: purple wires from each switch to the Pico and a shared ground line">
+        <figcaption>The wiring. Purple wires run from each switch to its own pin, and a shared line connects every switch to ground. Photo by me.</figcaption>
+      </figure>
+
+      <p><strong>Code.</strong> Last, I wrote the software in Python using the KMK keyboard library. The Pico's internal pull up resistors keep each pin high. Pressing a key connects that pin to ground, so the Pico reads a 0 and knows which key was pressed. The code then looks up that key's command and sends it to my laptop over USB. My laptop sees it as a normal keyboard, so no drivers are needed.</p>
+      <p>The keys handle copy, paste, screenshots and Task Manager. Others jump between my open apps, raise and lower the volume, and mute or deafen me on calls. A few keys are left open for new shortcuts later.</p>
+
+      <figure>
+        <img src="assets/img/macropad-code.jpg?v=10" alt="My Python code for the keyboard on my laptop with the wired macro keyboard plugged in">
+        <figcaption>Programming the keymap. Each entry in the list is one key. Photo by me.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/macropad-system.svg?v=10" alt="Block diagram: key switches to GPIO pins to Raspberry Pi Pico to computer over USB">
         <figcaption>How a key press travels from the switch to my laptop.</figcaption>
       </figure>
 
       <h2>Successes and Roadblocks</h2>
+      <p>My biggest roadblock came during soldering. For the ground connections I first used magnet wire. Magnet wire has a thin coating of enamel insulation, so the solder could not bond to it well. The ground connections were unreliable and the keys did not work the way they should.</p>
+      <p>I had to remove the solder and pull out the magnet wire. Then I redid the ground line with the correct wire. The second time it worked. That mistake taught me that picking the right material matters just as much as making a clean joint.</p>
       <p>The biggest success is that it works. All 16 keys register, and each one runs its command.</p>
-      <p><span class="todo">Add a roadblock here. What went wrong while soldering or coding, and how did you fix it?</span></p>
+
+      <figure>
+        <img src="assets/img/macropad-open.jpg?v=10" alt="The macro keyboard open, with the bottom plate removed to show the wiring and the Pico">
+        <figcaption>Opened up after the rewire, with the bottom plate off. Photo by me.</figcaption>
+      </figure>
 
       <h2>ECE Skills I Gained</h2>
-      <p>This project gave me hands on practice with skills I had only read about. I learned to solder clean joints and to read a microcontroller pinout so each wire goes to the right pin. I learned how a switch becomes a digital input, a 1 or a 0 that a processor can read. That is the same idea behind the logic I study in Digital System Design. I also learned to program hardware in Python and to make a device talk to a computer over USB. Finally, I learned to plan a build around real parts and to debug when the problem could be in the hardware or the software.</p>
+      <p>This project gave me hands on practice with skills I had only read about. I learned to solder and desolder, and to read a microcontroller pinout so each wire goes to the right pin. I learned how pull up resistors turn a switch into a clean digital input, a 1 or a 0 that a processor can read. That is the same idea behind the logic I study in Digital System Design. I also learned to program hardware in Python and to make a device talk to a computer over USB. Finally, I learned to debug a problem that could be in the hardware or the software.</p>
 
       <h2>Final Thoughts</h2>
-      <p>This project took me from a simple idea to a working device I built with my own hands. <span class="todo">Did it change or grow your interest in a thread? Which one?</span></p>
+      <p>This project took me from a simple idea to a working device I built with my own hands. My thread is Computing Hardware and Emerging Architectures, and this project definitely grew my interest in it. I loved tinkering and applying hardware and software concepts together in one build.</p>
       <p>I would like to keep going with it. My ideas for a next version are a volume knob and RGB lighting under the keys.</p>
 
       <p class="center" style="margin-top:2.5rem"><a class="btn" href="projects.html">Back to all projects</a></p>
@@ -66,6 +84,6 @@
   </section>
 
   <footer class="site-footer"></footer>
-  <script src="js/site.js?v=8"></script>
+  <script src="js/site.js?v=10"></script>
 </body>
 </html>

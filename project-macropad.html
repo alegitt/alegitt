@@ -4,59 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discovery Project: DIY Macro Keyboard | Alessandro De Cesare</title>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <header class="site-header"></header>
 
   <section class="banner">
-    <span class="tag feature">Discovery Project Feature</span> <span class="tag">In Progress</span>
+    <div><span class="tag feature">Discovery Project Feature</span> <span class="tag">Completed Fall 2026</span></div>
     <h1>DIY Macro Keyboard</h1>
-    <p>A 16 key shortcut keyboard I am building from a bare microcontroller, mechanical switches and a 3D printed case.</p>
+    <p>A 16 key shortcut keyboard I built from a bare microcontroller, mechanical switches and a 3D printed case.</p>
   </section>
 
   <section class="section">
     <div class="narrow">
       <figure>
-        <img src="assets/img/macropad-photo-1.jpg?v=7" alt="My macropad with the case printed and keycaps installed">
-        <figcaption>The keyboard so far. The case is printed and the switches and keycaps are in. Photo by me.</figcaption>
+        <img src="assets/img/macropad-photo-1.jpg?v=8" alt="My finished 16 key macro keyboard">
+        <figcaption>My finished macro keyboard. Photo by me.</figcaption>
       </figure>
 
       <div class="facts">
         <div class="fact"><strong>Brain</strong>Raspberry Pi Pico</div>
         <div class="fact"><strong>Keys</strong>16 Cherry MX Black switches</div>
-        <div class="fact"><strong>Case</strong>3D printed at the Hive</div>
-        <div class="fact"><strong>Status</strong>In progress. Soldering and code are next.</div>
+        <div class="fact"><strong>Built at</strong>The Hive makerspace</div>
+        <div class="fact"><strong>Code</strong>Python</div>
       </div>
 
-      <h2>The Problem</h2>
-      <p>Students repeat the same computer tasks all day. They copy and paste, switch windows, take screenshots for lab reports, and much more. Each one is a shortcut, and many need two or three keys at once. Macro keyboards can solve this issue, and I thought it would be fun to answer if I can build my own shortcut keyboard from basic parts.</p>
+      <h2>The Idea</h2>
+      <p>Students repeat the same computer tasks all day. They copy and paste, switch tabs, change the volume and much more. Each one is a shortcut, and many need two or three keys at once. Macro keyboards solve this, and I wanted to find out if I could build my own from basic parts.</p>
+      <p>My pitch was simple. Build a 16 key keyboard where every key runs one useful command. I kept the scope small on purpose, with a four by four grid and no knobs or screen. A smaller design meant I could actually finish it and make it work well.</p>
 
       <h2>The Process</h2>
-      <p>I kept the design small on purpose. Sixteen keys in a four by four grid with no knobs or screen. A smaller scope means I can actually finish it and make it work well.</p>
-      <p>I chose a Raspberry Pi Pico because it is cheap, well documented and can act as a USB keyboard. I picked Cherry MX Black switches, which are linear and a little heavy so I do not press them by accident. I made the case with the Parametric Macropad customizer on MakerWorld by jkrishna and printed it at the Hive makerspace. It prints in two parts. A top plate holds the switches and a bottom tray holds the Pico.</p>
+      <p><strong>Parts.</strong> I chose a Raspberry Pi Pico because it is cheap, well documented and can act as a USB keyboard. I picked Cherry MX Black switches, which are linear and a little heavy so I do not press them by accident, and topped them with black XDA keycaps.</p>
+      <p><strong>Case.</strong> I made the case with the Parametric Macropad customizer on MakerWorld by jkrishna and printed it at the Hive makerspace. It prints in two parts. A top plate holds the switches and a bottom tray holds the Pico.</p>
 
       <figure>
-        <img src="assets/img/macropad-photo-2.jpg?v=7" alt="The printed case, the Pico and Cherry MX switches during assembly">
-        <figcaption>Assembly in progress. Photo by me.</figcaption>
+        <img src="assets/img/macropad-photo-2.jpg?v=8" alt="The printed case, the Pico and Cherry MX switches during assembly">
+        <figcaption>Early assembly. The top plate, the Pico in its tray and the switches. Photo by me.</figcaption>
       </figure>
 
-      <h2>How It Will Work</h2>
-      <p>Each switch is just a button that closes a circuit. Once I solder them to the Pico, each pin will read 1 when a key is up and 0 when it is pressed. The code will scan the keys, ignore bounces and send the matching shortcut over USB. The computer will see a normal keyboard, so no drivers are needed.</p>
+      <p><strong>Soldering.</strong> Back at the Hive, I soldered wires from each switch to the pins on the Raspberry Pi Pico. Each switch is just a button that closes a circuit, so the Pico can tell when a key is pressed by reading its pin.</p>
+      <p><strong>Code.</strong> Last, I wrote Python software that gives every key its own command. Keys raise and lower the volume, switch tabs, copy and paste, and more. The Pico sends each command over USB, and my laptop sees it as a normal keyboard. No drivers are needed.</p>
 
       <figure>
-        <img src="assets/img/macropad-system.svg?v=7" alt="Block diagram: key switches to GPIO pins to Raspberry Pi Pico to computer over USB">
-        <figcaption>How a key press will travel from the switch to my laptop.</figcaption>
+        <img src="assets/img/macropad-system.svg?v=8" alt="Block diagram: key switches to GPIO pins to Raspberry Pi Pico to computer over USB">
+        <figcaption>How a key press travels from the switch to my laptop.</figcaption>
       </figure>
 
-      <h2>What's Next</h2>
-      <p>The next step is to solder the switches to the Raspberry Pi Pico and program it so the keys work. Once every key does its job, I have a few ideas for the future, like adding a volume knob and RGB lighting.</p>
+      <h2>Successes and Roadblocks</h2>
+      <p>The biggest success is that it works. All 16 keys register, and each one runs its command.</p>
+      <p><span class="todo">Add a roadblock here. What went wrong while soldering or coding, and how did you fix it?</span></p>
+
+      <h2>ECE Skills I Gained</h2>
+      <p>This project gave me hands on practice with skills I had only read about. I learned to solder clean joints and to read a microcontroller pinout so each wire goes to the right pin. I learned how a switch becomes a digital input, a 1 or a 0 that a processor can read. That is the same idea behind the logic I study in Digital System Design. I also learned to program hardware in Python and to make a device talk to a computer over USB. Finally, I learned to plan a build around real parts and to debug when the problem could be in the hardware or the software.</p>
+
+      <h2>Final Thoughts</h2>
+      <p>This project took me from a simple idea to a working device I built with my own hands. <span class="todo">Did it change or grow your interest in a thread? Which one?</span></p>
+      <p>I would like to keep going with it. My ideas for a next version are a volume knob and RGB lighting under the keys.</p>
 
       <p class="center" style="margin-top:2.5rem"><a class="btn" href="projects.html">Back to all projects</a></p>
     </div>
   </section>
 
   <footer class="site-footer"></footer>
-  <script src="js/site.js?v=7"></script>
+  <script src="js/site.js?v=8"></script>
 </body>
 </html>

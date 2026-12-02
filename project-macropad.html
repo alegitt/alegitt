@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discovery Project: DIY Macro Keyboard | Alessandro De Cesare</title>
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <header class="site-header"></header>
@@ -18,7 +18,7 @@
   <section class="section">
     <div class="narrow">
       <figure>
-        <img src="assets/img/macropad-final.jpg?v=10" alt="My finished 16 key macro keyboard on my desk">
+        <img src="assets/img/macropad-final.jpg?v=11" alt="My finished 16 key macro keyboard on my desk">
         <figcaption>The finished macro keyboard on my desk. Photo by me.</figcaption>
       </figure>
 
@@ -38,14 +38,14 @@
       <p><strong>Case.</strong> I made the case with the Parametric Macropad customizer on MakerWorld by jkrishna and printed it at the Hive makerspace. It prints in two parts. A top plate holds the switches and a bottom plate holds the Pico.</p>
 
       <figure>
-        <img src="assets/img/macropad-photo-2.jpg?v=10" alt="The printed case, the Pico and Cherry MX switches during early assembly">
+        <img src="assets/img/macropad-photo-2.jpg?v=11" alt="The printed case, the Pico and Cherry MX switches during early assembly">
         <figcaption>Early assembly. The printed case, the Pico and the first switches. Photo by me.</figcaption>
       </figure>
 
       <p><strong>Soldering.</strong> Back at the Hive, I wired every switch by hand. Each switch has two legs. One leg gets its own wire to a pin on the Pico, so all 16 keys have their own pin. The other legs all connect to one shared ground line.</p>
 
       <figure>
-        <img src="assets/img/macropad-wiring.jpg?v=10" alt="Inside the macro keyboard: purple wires from each switch to the Pico and a shared ground line">
+        <img src="assets/img/macropad-wiring.jpg?v=11" alt="Inside the macro keyboard: purple wires from each switch to the Pico and a shared ground line">
         <figcaption>The wiring. Purple wires run from each switch to its own pin, and a shared line connects every switch to ground. Photo by me.</figcaption>
       </figure>
 
@@ -53,12 +53,17 @@
       <p>The keys handle copy, paste, screenshots and Task Manager. Others jump between my open apps, raise and lower the volume, and mute or deafen me on calls. A few keys are left open for new shortcuts later.</p>
 
       <figure>
-        <img src="assets/img/macropad-code.jpg?v=10" alt="My Python code for the keyboard on my laptop with the wired macro keyboard plugged in">
-        <figcaption>Programming the keymap. Each entry in the list is one key. Photo by me.</figcaption>
+        <img src="assets/img/macropad-code-screenshot.png?v=11" alt="My Python code: the 16 pins GP0 to GP15, the pull up key scanner and the keymap of shortcuts" style="border-radius:var(--radius)">
+        <figcaption>My code. Keys 1 to 16 use pins GP0 to GP15, and the keymap lists each key's command in the same order.</figcaption>
       </figure>
 
       <figure>
-        <img src="assets/img/macropad-system.svg?v=10" alt="Block diagram: key switches to GPIO pins to Raspberry Pi Pico to computer over USB">
+        <img src="assets/img/macropad-code.jpg?v=11" alt="My Python code for the keyboard on my laptop with the wired macro keyboard plugged in">
+        <figcaption>Testing the code with the wired keyboard plugged in. Photo by me.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/macropad-system.svg?v=11" alt="Block diagram: key switches to GPIO pins to Raspberry Pi Pico to computer over USB">
         <figcaption>How a key press travels from the switch to my laptop.</figcaption>
       </figure>
 
@@ -68,7 +73,7 @@
       <p>The biggest success is that it works. All 16 keys register, and each one runs its command.</p>
 
       <figure>
-        <img src="assets/img/macropad-open.jpg?v=10" alt="The macro keyboard open, with the bottom plate removed to show the wiring and the Pico">
+        <img src="assets/img/macropad-open.jpg?v=11" alt="The macro keyboard open, with the bottom plate removed to show the wiring and the Pico">
         <figcaption>Opened up after the rewire, with the bottom plate off. Photo by me.</figcaption>
       </figure>
 
@@ -84,6 +89,6 @@
   </section>
 
   <footer class="site-footer"></footer>
-  <script src="js/site.js?v=10"></script>
+  <script src="js/site.js?v=11"></script>
 </body>
 </html>
